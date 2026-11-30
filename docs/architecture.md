@@ -1,58 +1,10 @@
-# Architecture
+# Architecture, Stack, and Integrations
 
-## Render Boundaries
+See the [website specification](site_spec.md) for storefront requirements.
 
-Server-rendered areas:
-
-- home page;
-- catalog pages;
-- category pages;
-- product details pages;
-- static pages;
-- blog pages;
-- SEO metadata generation.
-
-Interactive client areas:
-
-- add to cart;
-- wishlist button;
-- compare button;
-- mobile menu;
-- filters drawer;
-- product gallery carousel;
-- selected size/color;
-- cart drawer;
-- auth forms.
-
-## Data Ownership Model
-
-```txt
-If data must exist independently of the current browser session, it belongs to Firestore/server-state.
-If data exists only for current UI interaction, it belongs to client local-state.
-```
-
-## State Ownership
-
-| Data / State | Owner |
-|---|---|
-| products | Firestore + Server Components |
-| categories | Firestore + Server Components |
-| brands | Firestore + Server Components |
-| filters config | Firestore |
-| banners | Firestore |
-| product images | Firebase Storage |
-| cart | Zustand + persist |
-| wishlist | Zustand + persist |
-| compare | Zustand + persist |
-| recently viewed | Zustand + persist |
-| selected size/color | local `useState` on product page |
-| mobile menu state | Zustand or local `useState` |
-| cart drawer state | Zustand |
-| filters drawer state | Zustand |
-| catalog filters | URL search params via nuqs |
-| sorting | URL search params via nuqs |
-| pagination | URL search params via nuqs |
-| search query | URL search params via nuqs |
-| auth user | Firebase Auth / Auth Provider |
-| theme | MUI ThemeProvider |
-| locale | next-intl |
+- **Application** — Next.js App Router, React, and TypeScript.
+- **Styling** — Tailwind CSS 4 with shared tokens in `app/globals.css`.
+- **UI components** — Use shadcn/ui with Tailwind CSS 4 to build the storefront interface. See the [design system](design_system.md) for visual guidelines.
+- **Localization** — Use `next-i18next` for UI messages and a single `app/[locale]/` route tree for Ukrainian and English. Store translated catalog and editorial content in the CMS.
+- **CMS** — Use Sanity Free as the headless CMS. Administrators manage products, categories, blog articles, and projects in Sanity Studio. Next.js fetches published content in Ukrainian and English through the Sanity API.
+- **Order requests** — A Next.js Server Action validates the submission and sends a summary to the shopper by email. The email provider is pending. Payment processing, order storage, and order management are deferred.
