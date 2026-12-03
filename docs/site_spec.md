@@ -4,64 +4,120 @@
 
 | Item | Specification |
 | --- | --- |
-| Site purpose | Help customers choose and request outdoor gear, clothing, and footwear for hiking, camping, and other outdoor activities. |
+| Site purpose | Help customers choose and order outdoor gear, clothing, and footwear for hiking, camping, and other outdoor activities. |
 | Target customers | Beginners preparing for their first hikes and experienced hikers choosing or upgrading gear for a specific route, season, or activity. |
 | Market | Ukraine. |
 | Site languages | Ukrainian and English for the interface, product catalog, and informational pages. |
-| Primary visitor action | Find a suitable product, check its specifications and availability, and submit an order request by email. |
+| Primary visitor action | Find a suitable product, check its specifications and availability, and place an order through guest checkout. |
 
 ## 2. Sitemap and Navigation
 
 ### Sitemap
 
+These proposed route templates omit the locale prefix. The Figma importer uses example paths such as `/catalog/gear/backpacks`, `/products/panda-35`, and `/checklists/first-overnight` for dynamic pages.
+
 | Page | Proposed route | Purpose |
 | --- | --- | --- |
 | Home | `/` | Introduce Horby and guide shoppers to the main product categories. |
-| Catalog | `/catalog` | Let shoppers browse the full assortment. |
+| Catalog | `/catalog` | Browse the full assortment. |
+| Category selection | `/catalog/categories` | Open Gear, Clothing, or Footwear and choose a product category or a quick filter. |
 | Category | `/catalog/[...category]` | Show products and filters for a category or subcategory. |
-| Search results | `/search?q=…` | Help shoppers find products by name, brand, or product type. |
-| Product details | `/products/[slug]` | Show specifications, price, and availability. Let shoppers select a variant and add it to the cart. |
-| Cart | `/cart` | Let shoppers review items, change quantities, and proceed to the request form. |
-| Order request form | `/checkout` | Collect the email address and submit the selected items as a request. |
-| Request confirmation | `/checkout/confirmation` | Confirm successful email submission. |
+| Search results | `/search?q=…` | Find products by name, brand, or product type. |
+| Product details | `/products/[slug]` | Review a product, select an available variant, and add it to the cart. |
+| Cart | `/cart` | Review selections, change quantities, and proceed to checkout. |
+| Checkout | `/checkout` | Enter contact details, select delivery and payment, and place an order. |
+| Order confirmation | `/checkout/confirmation` | Show the order number and actions for tracking, support, and returning to the catalog. |
+| Account | `/account` | Manage profile details and addresses. Find orders, favourites, certificates, and checklists. |
+| Favourites | `/favourites` | Revisit saved products. The account also offers a Favourites view. |
+| Comparison | `/compare` | Compare product characteristics and add or remove products. |
+| FAQ | `/faq` | Find customer help, look up an order, or contact support. |
+| Checklists directory | `/checklists` | Browse ready-made trip checklists and access personal lists. |
+| Ready-made checklist | `/checklists/[slug]` | Adjust trip conditions, choose gear, and add the selected kit to the cart. |
+| Personal checklists | `/checklists/mine` | Access personal lists after signing in. |
 | Blog | `/blog` | Browse articles about hiking, camping, and other outdoor activities. |
 | Blog article | `/blog/[slug]` | Read an individual article. |
 | Projects | `/projects` | Explore initiatives that Horby runs, supports, or takes part in. |
-| Project details | `/projects/[slug]` | Learn what the project does, how Horby is involved, and how to participate where applicable. |
-| Customer information | `/delivery-and-payment`, `/returns`, `/contacts`, `/privacy` | Provide delivery and payment information, return instructions, support contacts, and the privacy policy. |
+| Project details | `/projects/[slug]` | Learn what Horby does and how to participate where applicable. |
+| Customer information | `/delivery-and-payment`, `/returns`, `/contacts`, `/privacy` | Find delivery and payment information, return instructions, support contacts, and the privacy policy. |
+| Page not found | System 404 screen | Help visitors recover from an unknown URL with links to Home, the catalog, and Blog. The importer labels this screen `/404`. |
+
+The logo concept at the importer's `/concepts/brand` path is a design review screen showing the full logo on five products. See the [design system](design_system.md) for the shared wordmark, footer emblem, and layout guidance.
 
 ### Navigation
 
-- **Header** — Link to Home via the Horby logo. Provide the catalog menu, Blog, Projects, search, and cart.
-- **Catalog menu** — Start with Gear, Clothing, and Footwear. Group gear into subcategories such as Backpacks, Tents, and Sleeping Gear.
-- **Breadcrumbs** — Show the path from Home through the catalog hierarchy on category and product pages.
-- **Mobile navigation** — Provide the same category hierarchy in a collapsible menu. Include Blog and Projects in the main menu and keep search and cart easy to reach.
-- **Footer** — Link to delivery and payment, returns, contacts, and privacy.
+- The utility row links to delivery and payment, returns, contacts, and FAQ. It offers Ukrainian and English and the Light, Dark, and System appearance preferences.
+- The main header row links the Horby wordmark to Home and provides search and quick actions for account, checklists, favourites, comparison, and cart. Show the cart item count and the number of saved comparison products.
+- The main navigation links to the full catalog, Gear, Clothing, Footwear, Blog, and Projects. Preserve the category hierarchy and reachability of search, cart, and other quick actions on phones. Allow the main navigation to wrap on narrow layouts.
+- Breadcrumbs show the path from Home through the catalog hierarchy on category and product pages and link checkout back to the cart, including on the first step.
+- The footer groups brand and contact details, customer care links, catalog shortcuts, community links, and the email newsletter. Customer care includes FAQ, delivery and payment, returns, contacts, and privacy. Community links include Blog, Projects, and first-hike advice. The footer base includes copyright and privacy.
 
 ## 3. Key Customer Journeys
 
 | Journey | Expected outcome |
 | --- | --- |
-| Browse the catalog | The shopper opens a category, narrows the list with filters, and finds a suitable product. |
-| Search for a product | The shopper searches by name, brand, or product type and opens a matching result. If there are no matches, they can revise the query or return to the catalog. |
-| Choose a product | The shopper reviews photos, specifications, price, and availability, then selects an available variant where applicable and adds it to the cart. |
-| Submit an order request | The shopper reviews the cart, provides an email address, and receives a request summary by email. |
-| Find help with an order | The shopper finds delivery, payment, or return information, or contacts support. |
+| Browse the catalog | Open a category group from the header or the homepage, choose a quick filter or the full category, and refine the listing. |
+| Search for a product | Search by name, brand, or product type. Open a match, revise the query if it has no matches, or return to the catalog. |
+| Choose a product | Review photos, specifications, price, availability, reviews, and questions. Choose an available variant and add it to the cart, or request an availability alert for an unavailable variant. |
+| Save or compare products | Save products to Favourites or Comparison from a product card or the cart, then review them on their respective pages. |
+| Place a guest order | Review the cart, enter contact details, choose delivery and payment, and place the order. Use the order number on confirmation to track delivery or get help. |
+| Manage account details and orders | Sign in to edit profile details, manage addresses, review orders, and find favourites and gift certificates. |
+| Find help with an order | Find delivery, payment, or return information, look up an order using its number and checkout email, or contact support. |
+| Prepare a kit | Open a public checklist, adjust the trip conditions, choose products, and add the kit to the cart. Sign in to create and save personal lists with tasks, notes, and products. |
 
 Gorgany references — [Backpack catalog](https://www.gorgany.com/sporiadzhennia/ryukzaky) · [Product page](https://www.gorgany.com/ryukzak-travel-extreme-panda-35.html) · [Customer FAQ](https://www.gorgany.com/faq)
 
 ## 4. Functional Requirements
 
-| Area | Requirements |
-| --- | --- |
-| Catalog and search | Display products by category and subcategory. Support category-specific filters and search by product name, brand, or type. Show an empty state when there are no matches and let shoppers clear filters. |
-| Product details | Show photos, price, specifications, and availability. Allow shoppers to select available variants where applicable and add the selected item to the cart. |
-| Cart | Show selected items, variants, quantities, prices, and subtotal. Recalculate the subtotal when shoppers change quantities or remove items. |
-| Request submission and confirmation | Validate the email and selected items on the server. Send the shopper a summary by email and show success after the provider accepts it. Preserve form entries on failure. |
-| Blog and projects | Provide listing and detail pages for outdoor articles and Horby projects. Explain Horby’s role in each project and how to participate where applicable. |
-| Customer information | Link to delivery and payment, returns, contacts, and privacy from the footer. |
+### Catalog and search
 
-Gorgany references — [Category filters](https://www.gorgany.com/sporiadzhennia/ryukzaky/ryukzaky-dlia-pohodiv) · [Payment](https://www.gorgany.com/oplata) · [Delivery](https://www.gorgany.com/dostavka)
+- Gear, Clothing, and Footwear open the category selection screen on their respective groups. Homepage category tiles open the corresponding group and prioritize the selected card. Each category card offers three quick product filters and a link to the full category.
+- Apply category-specific filters. Offer an All seasons option and combine a selected season with any active shortcut and other listing filters. Show active selections and let shoppers clear them. At the 320 and 640 px reference widths, filters expand inline. At 1024 and 1280 px, use a sidebar.
+- Show the result count, sorting controls for recommended products and price from low to high, and controls for list, three-column, and four-column views where the available width supports them. “Show more” adds six products in three-column view and eight in four-column or list view. Hide the control when the results are exhausted.
+- Show loading, empty, and error states. Let shoppers change the search query or clear filters after an empty result, return to the catalog, and retry a failed load.
+- Clicking the product card opens the product details. Cart, favourites, and comparison actions update in place. If a product has no available variant, show persistent out-of-stock text and a neutral Package X icon and disable the cart action. Keep the product details accessible.
+
+Gorgany reference — [Category filters](https://www.gorgany.com/sporiadzhennia/ryukzaky/ryukzaky-dlia-pohodiv)
+
+### Product details, recommendations, reviews, and availability
+
+- Show product photos, price, specifications, and availability. Let shoppers select a variant where applicable and add the chosen variant to the cart.
+- When the selected variant is unavailable, disable purchasing and offer an email stock alert in a message below the purchase actions. Let shoppers cancel the dialog or dismiss it by clicking outside it. Confirm the subscription for the selected product or variant and retain the confirmation during the session.
+- Include a “You might also like” link in the section navigation and a “Frequently bought together” carousel before Reviews and Questions. Show relevant product pairings, such as a sleeping bag, sleeping pad, and headlamp for a tent. Let shoppers open each recommended product or add it to the cart.
+- Place Reviews and Questions at the end of the product page and link to it from the section navigation. Show the rating distribution, filtering by star rating, customer photo previews, and eight reviews at a time.
+- The review form collects rating, comment, name, email, and a reply notification preference, with optional advantages, drawbacks, photos, and a YouTube link. Provide a separate form for questions.
+
+### Cart, favourites, and comparison
+
+- Show each cart item's name, brand, selected variant where applicable, quantity, and price. Provide removal, favourites, comparison, and a signed-in Add to checklist action. Recalculate line prices and the subtotal when quantities change or items are removed. Provide a path to checkout and a catalog link when the cart is empty.
+- Keep Favourites and Comparison as separate pages. In the populated comparison, show product characteristics side by side, let shoppers hide identical characteristics or remove products, and link to the catalog to add more products.
+
+### Guest checkout and confirmation
+
+Shoppers can complete checkout without signing in.
+
+1. **Contact details.** Require first name, last name, phone, and email. Keep Continue disabled until the active form is valid. If the contact data is invalid, identify what needs correcting, including an invalid email format.
+2. **Delivery.** Let shoppers choose how to receive their order. The pickup example requires a city and pickup location. Keep Continue disabled until the required selections are valid.
+3. **Payment.** Let shoppers choose a payment method and place the order. The design shows online card payment and payment on delivery.
+
+Show the steps as an accordion and let shoppers return to earlier steps to edit their entries. Keep the order summary available throughout checkout with item names, quantities, line prices, and subtotal. If submission fails, show a retry action and retain the cart and form entries. After successful submission, show the order number, identify the email used at checkout, and offer delivery tracking, order support, and a return to the catalog. See the implementation requirements for server validation and confirmation email behavior. [Checkout in Figma](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby?node-id=16-134828) · [Confirmation in Figma](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby?node-id=16-118574)
+
+Gorgany references — [Payment](https://www.gorgany.com/oplata) · [Delivery](https://www.gorgany.com/dostavka)
+
+### Customer account and help
+
+- Open the signed-in account on Profile. Let shoppers manage their profile details, add delivery addresses, and choose a default address. Provide views for favourites and gift certificates, including available and redeemed certificates.
+- Show order history with item photos, totals, and independent delivery and payment statuses. Offer order tracking and a support form with the order number filled in from order history and order confirmation.
+- Cover delivery, payment, returns, and order help in the FAQ. Let guests look up delivery status using their order number and checkout email. Provide separate customer information pages for delivery and payment, returns, contacts, and privacy.
+
+### Checklists
+
+- Make the directory and ready-made checklists public. Use one checklist layout for presets with different trip and season defaults. Let shoppers adjust the conditions, check items, choose products for those items, review individual prices and the “Your kit” total, and add the selected products to the cart together.
+- Let signed-in shoppers reach the directory from the account and create and reopen personal lists. In the creation dialog, let shoppers add or rename categories and enter items before saving. Support both tasks with checkboxes and plain notes, and let shoppers add items to a saved list.
+- Provide Add to checklist on product cards for signed-in shoppers. Use one dialog to choose the personal list and category. Associate saved lists with their owner.
+
+### Blog and projects
+
+Provide index and detail pages for outdoor articles and Horby projects. Explain Horby's role in each project and how to participate where applicable.
 
 ## 5. Non-Functional Requirements
 
@@ -72,37 +128,28 @@ Gorgany references — [Category filters](https://www.gorgany.com/sporiadzhennia
 | Responsive design and browser support | Make browsing, search, cart, and checkout usable on phone, tablet, and desktop layouts. Support current stable Chrome, Safari, Firefox, and Edge. | Complete the main shopping flows on iOS Safari, Android Chrome, and the supported desktop browsers. |
 | Search visibility | Make public category, product, blog, and project pages crawlable. Provide canonical URLs and an XML sitemap, add product structured data, and exclude cart and checkout pages from indexing. | Inspect representative URLs, sitemap entries, and indexing directives. Validate product markup. [Google Search Central](https://developers.google.com/search/docs/specialty/ecommerce/) |
 | Security and privacy | Use HTTPS, validate requests on the server, and keep shopper email addresses and request contents out of application logs. | Verify HTTPS and inspect logs using test requests. |
-| Email submission reliability | Show success after the provider accepts the message and preserve cart and form entries on failure. | Test successful delivery to a test inbox and simulate a provider failure. |
-| Localization | Offer Ukrainian and English throughout the storefront, including navigation, catalog, informational pages, blog, projects, forms, error messages, and request confirmation. Display prices in UAH and format dates and numbers according to the selected language. | Complete the shopping flow and review representative content pages in both languages. |
+| Localization | Offer Ukrainian and English throughout the storefront, including navigation, catalog, informational pages, blog, projects, forms, error messages, and order confirmation. Display prices in UAH and format dates and numbers according to the selected language. | Complete the shopping flow and review representative content pages in both languages. |
 
-## 6. Architecture, Stack, and Integrations
+## 6. Implementation Requirements
 
-See [Architecture, Stack, and Integrations](architecture.md) for technical decisions.
+The [architecture](architecture.md) currently defines an email-only order request submitted through a Next.js Server Action. It defers order storage, payment processing, and order management. The three-step guest journey requires further technical decisions for server-side checkout, order records and numbers, payment and carrier integrations, tracking, and customer support.
 
-## 7. Approved mockup scope
+- Validate contact details, selected items and variants, quantities, and delivery and payment selections on the server. Keep the cart and form entries available when submission fails, and support retry.
+- Send an order summary to the shopper's checkout email. The email submission flow may report success only after the provider accepts the message. Preserve the cart and form entries if the provider fails. Verify delivery to a test inbox and simulate a provider failure. The choice of email provider and how email delivery fits into the full order lifecycle need technical agreement.
+- Define CMS content for category-specific filters, season options, and ready-made checklists. Decide where curated product pairings are maintained during implementation.
+- Define authentication and durable storage for customer profiles, addresses, orders, favourites, certificates, and personal checklists.
+- Implement submission and moderation for reviews and questions, subscription storage and notification delivery for stock alerts and the newsletter, and live tracking and message handling for order support.
 
-The local review gallery (`.mockups/horby-mockups.html`) includes a guest checkout and a separate customer account. Guest checkout collects first name, last name, phone, and email before delivery and payment selection. The account contains profile details, delivery address cards with a default address, signed-in order history, favourites, and certificates. This design supersedes the earlier email-only request flow for the mockups. Production order storage, payment, carrier, email, CMS filter configuration, and sign-in remain separate implementation work.
+<a id="7-approved-mockup-scope"></a>
 
-### Catalogue and account refinements
+## 7. Design References and Coverage
 
-Gear, Clothing, and Footwear open category selection screens. The homepage category tiles open the corresponding group and prioritize the chosen card. Each category card offers three quick product filters and a link to the full category. The catalogue includes an All seasons option and a season filter that combines with the active shortcut and other listing filters. Listings show six more products in the three-column view and eight in the four-column or list view, until the results are exhausted.
+The [Horby Figma file](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby) shows the storefront layout, screen structure, and selected flows. Its Ukrainian base frames cover 320, 640, 1024, and 1280 px in Light and Dark. Many dialogs and supplemental states use 320 and 1280 px. The expanded category filter examples use 320 and 640 px. The storefront requires both Ukrainian and English.
 
-Favourites and comparison are separate pages. The comparison icon shows the number of saved products. The account defaults to Profile, supports address creation and default selection, and shows item photos, totals, and independent delivery and payment statuses in order history. Guest checkout displays three accordion steps and enables progression after the active form is valid.
+The local gallery (`.mockups/horby-mockups.html`) provides illustrative content and interactive examples, including checkout validation and progression. The Figma importer reference index (`.mockups/.horby-figma-import/reference-index.json`) records example routes and frame coverage. The local storefront audit and gear checklist notes are in `.mockups/storefront-audit.md` and `.mockups/gear-checklist-concepts.md`. Gallery interactions use example records, in-memory state, and some browser storage.
 
-The comparison page supports hiding identical characteristics and adding more products through the catalogue. Clicking the product card surface opens the product page. Card actions update the cart, favourites, or comparison in place. On the first checkout step, the cart remains accessible through the breadcrumb.
-
-### Reviews, availability, and help
-
-- The product page ends with Reviews and Questions and links to it from the section navigation. The review tab shows the rating distribution, a star filter, customer photo previews, and eight reviews at a time. Shoppers can open a demo review form with rating, comment, optional advantages, drawbacks, photos and a YouTube link, name, email, and a reply notification preference. The Questions tab has a separate submission form.
-- Catalogue cards with no available variant show a neutral Package X icon alongside persistent out-of-stock text and a disabled cart button. Product details remain accessible. Selecting an unavailable variant on the product page disables purchasing and opens the option to subscribe from a message below the purchase actions. The email dialog supports cancellation and closes on outside click. The preview remembers confirmation for the selected item or variant during the session.
-- The help mockup at `/faq` covers delivery, payment, returns, and order help. Guests can check an example order with its number and checkout email. Order history and checkout confirmation provide contextual tracking and a support form with the order number filled in.
-- The gallery uses illustrative content and in-memory interactions for design review before Figma. Actual reviews, moderation, delivery tracking, subscriptions, and messages depend on future implementation. The local design audit is in `.mockups/storefront-audit.md`.
-
-### Gear recommendations and concept previews
-
-- Product details show a “Frequently bought together” carousel before Reviews and Questions. The demo uses curated combinations by product type, including a sleeping bag, sleeping pad, and headlamp for a tent. Shoppers can open the recommended item or add it to the demo cart. The section links above the gallery include “You might also like”.
-- The customer account shows both available and redeemed gift certificates so their statuses can be compared.
-- A checklist icon next to the profile opens the checklists directory. Its preset cards open the same checklist layout with different trip and season defaults. A shopper can change those conditions, check items with selectable products, review prices in “Your kit”, and add the selected products to the demo cart together. Directory records and packing lists use example data for a future CMS. The local notes are in `.mockups/gear-checklist-concepts.md`.
-- Signed-in shoppers can reach the directory from account navigation and create personal checklists. The creation dialog lets them add or rename categories and enter items in each category before saving. Each item can be a task with a checkbox or a plain note. Shoppers can also add items to a saved checklist. Product cards expose an Add to checklist icon for signed-in shoppers. One dialog selects the list and category. Personal lists are associated with the demo profile and saved in the preview browser.
-- The shared header uses the Horby wordmark. The shared footer pairs the same wordmark with the hills and trail emblem and underlines the wordmark on hover. The logo review screen shows the full logo on five products.
-- The shared header offers Light, Dark, and System appearance preferences across the gallery. The main navigation has no divider above it. Modal dialogs and sheets lock the background scroll while open.
+| Approved requirement | Figma coverage and source |
+| --- | --- |
+| Populated comparison | Figma shows the empty comparison. The local gallery supplies the populated table and its interactions. [Comparison in Figma](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby?node-id=16-83493) |
+| Signed-in personal checklist | Figma shows the sign-in prompt on the personal page and the creation dialog on the directory. The local gallery and checklist concept notes supply the signed-in list and editing behavior. [Personal checklist in Figma](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby?node-id=16-92025) |
+| Selected variant in the cart | The cart frame shows the item name, brand, and actions. Its row needs coverage for the selected variant, which is an existing cart requirement. |
