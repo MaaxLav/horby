@@ -20,6 +20,10 @@
 # production
 /build
 
+# local design files
+/.mockups/
+/.horby-figma-import/
+
 # misc
 .DS_Store
 *.pem

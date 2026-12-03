@@ -78,3 +78,31 @@ Gorgany references — [Category filters](https://www.gorgany.com/sporiadzhennia
 ## 6. Architecture, Stack, and Integrations
 
 See [Architecture, Stack, and Integrations](architecture.md) for technical decisions.
+
+## 7. Approved mockup scope
+
+The local review gallery (`.mockups/horby-mockups.html`) includes a guest checkout and a separate customer account. Guest checkout collects first name, last name, phone, and email before delivery and payment selection. The account contains profile details, delivery address cards with a default address, signed-in order history, favourites, and certificates. This design supersedes the earlier email-only request flow for the mockups. Production order storage, payment, carrier, email, CMS filter configuration, and sign-in remain separate implementation work.
+
+### Catalogue and account refinements
+
+Gear, Clothing, and Footwear open category selection screens. The homepage category tiles open the corresponding group and prioritize the chosen card. Each category card offers three quick product filters and a link to the full category. The catalogue includes an All seasons option and a season filter that combines with the active shortcut and other listing filters. Listings show six more products in the three-column view and eight in the four-column or list view, until the results are exhausted.
+
+Favourites and comparison are separate pages. The comparison icon shows the number of saved products. The account defaults to Profile, supports address creation and default selection, and shows item photos, totals, and independent delivery and payment statuses in order history. Guest checkout displays three accordion steps and enables progression after the active form is valid.
+
+The comparison page supports hiding identical characteristics and adding more products through the catalogue. Clicking the product card surface opens the product page. Card actions update the cart, favourites, or comparison in place. On the first checkout step, the cart remains accessible through the breadcrumb.
+
+### Reviews, availability, and help
+
+- The product page ends with Reviews and Questions and links to it from the section navigation. The review tab shows the rating distribution, a star filter, customer photo previews, and eight reviews at a time. Shoppers can open a demo review form with rating, comment, optional advantages, drawbacks, photos and a YouTube link, name, email, and a reply notification preference. The Questions tab has a separate submission form.
+- Catalogue cards with no available variant show a neutral Package X icon alongside persistent out-of-stock text and a disabled cart button. Product details remain accessible. Selecting an unavailable variant on the product page disables purchasing and opens the option to subscribe from a message below the purchase actions. The email dialog supports cancellation and closes on outside click. The preview remembers confirmation for the selected item or variant during the session.
+- The help mockup at `/faq` covers delivery, payment, returns, and order help. Guests can check an example order with its number and checkout email. Order history and checkout confirmation provide contextual tracking and a support form with the order number filled in.
+- The gallery uses illustrative content and in-memory interactions for design review before Figma. Actual reviews, moderation, delivery tracking, subscriptions, and messages depend on future implementation. The local design audit is in `.mockups/storefront-audit.md`.
+
+### Gear recommendations and concept previews
+
+- Product details show a “Frequently bought together” carousel before Reviews and Questions. The demo uses curated combinations by product type, including a sleeping bag, sleeping pad, and headlamp for a tent. Shoppers can open the recommended item or add it to the demo cart. The section links above the gallery include “You might also like”.
+- The customer account shows both available and redeemed gift certificates so their statuses can be compared.
+- A checklist icon next to the profile opens the checklists directory. Its preset cards open the same checklist layout with different trip and season defaults. A shopper can change those conditions, check items with selectable products, review prices in “Your kit”, and add the selected products to the demo cart together. Directory records and packing lists use example data for a future CMS. The local notes are in `.mockups/gear-checklist-concepts.md`.
+- Signed-in shoppers can reach the directory from account navigation and create personal checklists. The creation dialog lets them add or rename categories and enter items in each category before saving. Each item can be a task with a checkbox or a plain note. Shoppers can also add items to a saved checklist. Product cards expose an Add to checklist icon for signed-in shoppers. One dialog selects the list and category. Personal lists are associated with the demo profile and saved in the preview browser.
+- The shared header uses the Horby wordmark. The shared footer pairs the same wordmark with the hills and trail emblem and underlines the wordmark on hover. The logo review screen shows the full logo on five products.
+- The shared header offers Light, Dark, and System appearance preferences across the gallery. The main navigation has no divider above it. Modal dialogs and sheets lock the background scroll while open.

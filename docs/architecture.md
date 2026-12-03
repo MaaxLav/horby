@@ -8,3 +8,5 @@ See the [website specification](site_spec.md) for storefront requirements.
 - **Localization** — Use `next-i18next` for UI messages and a single `app/[locale]/` route tree for Ukrainian and English. Store translated catalog and editorial content in the CMS.
 - **CMS** — Use Sanity Free as the headless CMS. Administrators manage products, categories, blog articles, and projects in Sanity Studio. Next.js fetches published content in Ukrainian and English through the Sanity API.
 - **Order requests** — A Next.js Server Action validates the submission and sends a summary to the shopper by email. The email provider is pending. Payment processing, order storage, and order management are deferred.
+
+The prototype gallery in `.mockups/` and the Figma importer in `.horby-figma-import/` are local design tools. Git, TypeScript, and ESLint exclude both directories. The storefront keeps its logo assets in `public/logo/`.
