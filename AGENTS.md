@@ -32,4 +32,4 @@ Follow the [coding conventions](docs/conventions.md) when editing application co
 
 ## Commits and Pull Requests
 
-Use concise, action-oriented commit subjects. In pull requests, summarize what changed and why, link the relevant issue when available, and list the checks you ran. Include before-and-after screenshots for visible UI changes.
+Use [Conventional Commits](docs/conventions.md#commit-messages) with concise, action-oriented subjects. In pull requests, summarize what changed and why, link the relevant issue when available, and list the checks you ran. Include before-and-after screenshots for visible UI changes.
