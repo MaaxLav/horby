@@ -45,7 +45,7 @@ The logo concept at the importer's `/concepts/brand` path is a design review scr
 
 ### Navigation
 
-- The utility row links to delivery and payment, returns, contacts, and FAQ. It offers Ukrainian and English and the Light, Dark, and System appearance preferences.
+- At 640 px and wider, the header utility row links to delivery and payment, returns, contacts, and FAQ. Below 640 px, shoppers find those links in the footer. The mobile utility row contains only the language and appearance controls, in that order and aligned to the right. The language options are Ukrainian and English, and the appearance options are Light, Dark, and System at every width.
 - The main header row links the Horby wordmark to Home and provides search and quick actions for account, checklists, favourites, comparison, and cart. Show the cart item count and the number of saved comparison products.
 - The main navigation links to the full catalog, Gear, Clothing, Footwear, Blog, and Projects. Preserve the category hierarchy and reachability of search, cart, and other quick actions on phones. Allow the main navigation to wrap on narrow layouts.
 - Breadcrumbs show the path from Home through the catalog hierarchy on category and product pages and link checkout back to the cart, including on the first step.
@@ -88,7 +88,7 @@ Gorgany reference — [Category filters](https://www.gorgany.com/sporiadzhennia/
 
 ### Cart, favourites, and comparison
 
-- Show each cart item's name, brand, selected variant where applicable, quantity, and price. Provide removal, favourites, comparison, and a signed-in Add to checklist action. Recalculate line prices and the subtotal when quantities change or items are removed. Provide a path to checkout and a catalog link when the cart is empty.
+- Show each cart item's name, brand, selected variant where applicable, quantity, and price. Display the chosen options, such as size and color, so shoppers can distinguish variants of the same product. Provide removal, favourites, comparison, and a signed-in Add to checklist action. Recalculate line prices and the subtotal when quantities change or items are removed. Provide a path to checkout and a catalog link when the cart is empty.
 - Keep Favourites and Comparison as separate pages. In the populated comparison, show product characteristics side by side, let shoppers hide identical characteristics or remove products, and link to the catalog to add more products.
 
 ### Guest checkout and confirmation
@@ -144,12 +144,12 @@ The [architecture](architecture.md) currently defines an email-only order reques
 
 ## 7. Design References and Coverage
 
-The [Horby Figma file](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby) shows the storefront layout, screen structure, and selected flows. Its Ukrainian base frames cover 320, 640, 1024, and 1280 px in Light and Dark. Many dialogs and supplemental states use 320 and 1280 px. The expanded category filter examples use 320 and 640 px. The storefront requires both Ukrainian and English.
+The [Horby Figma file](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby) shows the storefront layout, screen structure, and selected flows. Its Ukrainian base frames cover 320, 640, 1024, 1280, and 1920 px in both themes. Every 1280 px state has a matching 1920 px frame. The expanded category filter examples use 320 and 640 px. On wide screens, center the shared container within 1440 px and align main content with the same left inset as the header and footer. Extend the header and footer backgrounds to the viewport edges. The storefront requires both Ukrainian and English.
 
-The local gallery (`.mockups/horby-mockups.html`) provides illustrative content and interactive examples, including checkout validation and progression. The Figma importer reference index (`.mockups/.horby-figma-import/reference-index.json`) records example routes and frame coverage. The local storefront audit and gear checklist notes are in `.mockups/storefront-audit.md` and `.mockups/gear-checklist-concepts.md`. Gallery interactions use example records, in-memory state, and some browser storage.
+Use this specification for shopper behavior and the [design system](design_system.md#sources-and-coverage) for visual and interaction details. The table maps approved requirements with partial Figma coverage to the sections that describe how to build them.
 
-| Approved requirement | Figma coverage and source |
-| --- | --- |
-| Populated comparison | Figma shows the empty comparison. The local gallery supplies the populated table and its interactions. [Comparison in Figma](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby?node-id=16-83493) |
-| Signed-in personal checklist | Figma shows the sign-in prompt on the personal page and the creation dialog on the directory. The local gallery and checklist concept notes supply the signed-in list and editing behavior. [Personal checklist in Figma](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby?node-id=16-92025) |
-| Selected variant in the cart | The cart frame shows the item name, brand, and actions. Its row needs coverage for the selected variant, which is an existing cart requirement. |
+| Approved requirement | Figma coverage | Implementation reference |
+| --- | --- | --- |
+| Populated comparison | [Empty comparison frame](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby?node-id=16-83493) | [Comparison behavior](#cart-favourites-and-comparison) and [table layout](design_system.md#cart-checkout-and-comparison) |
+| Signed-in personal checklist | [Personal checklist sign-in frame](https://www.figma.com/design/kFd9vVgOyR0iWNPrE0OYHj/Horby?node-id=16-92025). The directory also shows the creation dialog. | [List creation and editing](#checklists) and [form and dialog layouts](design_system.md#checklists) |
+| Selected variant in the cart | The cart frame establishes the row layout. Coverage for the selected variant is pending. | [Cart item details](#cart-favourites-and-comparison) |

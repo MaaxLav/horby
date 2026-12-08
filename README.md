@@ -4,6 +4,9 @@ Ecommerce frontend pet project for outdoor gear and туристичне спо�
 
 ## Start Here
 
-- Project overview: [ai/docs/project.md](ai/docs/project.md)
-- Documentation routing: [ai/docs/routing.md](ai/docs/routing.md)
-- Agent entrypoint: [AGENTS.md](AGENTS.md)
+- [Storefront specification](docs/site_spec.md)
+- [Design system](docs/design_system.md)
+- [Architecture](docs/architecture.md)
+- [Technology stack](docs/stack.md)
+- [Coding conventions](docs/conventions.md)
+- [Repository guidelines for coding agents](AGENTS.md)

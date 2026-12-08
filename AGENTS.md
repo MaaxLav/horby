@@ -5,7 +5,14 @@
 Horby is a bilingual outdoor gear storefront built with Next.js.
 
 - **Storefront requirements** — Read the [website specification](docs/site_spec.md) before changing navigation, catalog, cart, order requests, or other shopper-facing behavior.
+- **Design system** — Read the [design system](docs/design_system.md) before building or changing layouts, components, or UI states.
 - **Architecture** — Read the [architecture](docs/architecture.md) before changing app structure, styling, localization, Sanity, or email integration.
+- **Technology stack** — Read the [storefront stack](docs/stack.md) before choosing libraries or deciding where to handle rendering, state, validation, or API requests.
+
+## Figma
+
+- For tasks that involve a Figma file, use the connected Figma plugin and automatically load the plugin skills that match the task. For edits to a Figma Design file, load `figma:figma-use` and use the `use_figma` MCP tool. Also load `figma:figma-generate-design` for visible design changes.
+- If the required Figma MCP tool is unavailable, explain the blocker and ask the user how to proceed. If Computer Use can make the requested edits in Figma on the user's computer, ask for explicit permission and wait for their approval before using it.
 
 ## Documentation Updates
 

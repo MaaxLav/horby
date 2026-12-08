@@ -1,0 +1,4 @@
+# TODO
+
+- [ ] Document which decisions in [architecture](docs/architecture.md) are implemented, approved for setup, or pending. Cover localization, Sanity, and the email-only order request separately from full checkout. Link to the [storefront stack](docs/stack.md) for the library inventory and reconcile it with the `lucide-react` requirement in the [design system](docs/design_system.md#components-and-states).
+- [ ] Define rendering, cache, and indexing rules by route before implementing the catalog. Record where to use SSR, SSG, or ISR and what triggers revalidation. Specify localized URLs, canonical URLs, `hreflang`, sitemap coverage, and how crawlers discover products beyond the initial results. Decide which filter and sort URLs are indexable. See the [storefront SEO requirements](docs/site_spec.md#5-non-functional-requirements).
