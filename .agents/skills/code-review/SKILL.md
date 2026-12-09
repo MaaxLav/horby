@@ -9,10 +9,26 @@ description: >-
 
 # Code Review
 
-1. Identify [Horby Coding Conventions](../../../docs/conventions.md) as the review standard.
-2. Use the base and head commits supplied by the calling workflow. For standalone review, use the current branch tip and the base named by the user or `main`, preferring its remote-tracking ref to the local ref. Resolve both SHAs and inspect `git diff <base>...<head>`. If the comparison fails, report why the review could not run. If it succeeds with an empty diff, report `No committed changes to review` and stop.
-3. Read `docs/conventions.md` and any surrounding code from the reviewed head. Review the same diff against both sets of criteria. Leave the files untouched.
-   - **Convention violations.** Check the changed code and file layout against the applicable rules in `docs/conventions.md`. For each violation, quote the relevant code briefly, cite the specific rule, and explain the correction.
-   - **YAGNI recommendations.** Flag features, options, or abstractions added for a hypothetical future need. Look for simpler ways to meet the current requirement with existing code or established project patterns. For each recommendation, explain what makes the complexity unnecessary and suggest the smallest alternative that preserves required behavior. Apply these criteria within this review. [Microsoft's YAGNI skill](https://github.com/microsoft/agentic-loops/blob/master/skills/yagni/SKILL.md)
-4. Use the same report for standalone reviews and when another skill calls this one. Start with `Code review failed` if there is a convention violation, or `Code review passed` if the review completed with zero convention violations. For every resolved comparison, including an empty one, give the base and head SHAs and state that the scope is committed changes only. For a completed review, give separate **Convention violations** and **YAGNI recommendations** lists. Mark an empty list as `None`. If a finding belongs to both lists, report it once under **Convention violations**. YAGNI recommendations have no effect on the review status.
-5. Link each item to its exact line using an absolute Markdown file link such as `[app/page.tsx:42](/absolute/path/app/page.tsx:42)`. Include the line range when needed. For a removed line with no current location, link to that line in the base revision when available and cite its path and line in the diff.
+## Pin the comparison
+
+Use the base and head supplied by the calling workflow. For standalone review, use the current branch tip and the base named by the user or `main`, preferring its remote-tracking ref to the local ref. Resolve both to commit SHAs and use `git merge-base <base> <head>` to resolve their common ancestor. Inspect the three-dot comparison as `git diff <merge-base> <head>` so the diff and any removed line locations use the same ancestor. If resolution or comparison fails, report `Code review unavailable` with the reason and stop. If the diff is empty, report `No committed changes to review` and stop.
+
+## Choose the conventions
+
+Use [Horby Coding Conventions](../../../docs/conventions.md) from the pinned base by default. If the committed diff shows any change to `docs/conventions.md`, ask the user to select one of these choices:
+
+- **Використати оновлені правила** — read the file from the pinned head.
+- **Використати попередні правила** — read the file from the pinned base.
+
+Use an interactive single-select when available and offer the same two choices in chat otherwise. Wait for an explicit answer. Read the selected file with `git show <sha>:docs/conventions.md`. If the selected file is unavailable, report `Code review unavailable` with the reason and stop.
+
+## Review and report
+
+Review the committed diff and surrounding code from the pinned revisions. Leave the files untouched.
+
+- **Convention violations.** Check changed code and file layout against the selected rules. For each violation, cite the specific rule and explain the correction. Briefly quote the relevant code when the finding has a source line.
+- **YAGNI recommendations.** Flag features, options, or abstractions added for a hypothetical future need. Look for simpler ways to meet the current requirement with existing code or project patterns. Explain the unnecessary complexity and suggest the smallest alternative that preserves required behavior. These recommendations are always advisory. [Microsoft's YAGNI skill](https://github.com/microsoft/agentic-loops/blob/master/skills/yagni/SKILL.md)
+
+Use the same report for standalone and called reviews. Its first line is exactly one of `Code review passed`, `Convention violations`, `No committed changes to review`, or `Code review unavailable`. Use `Convention violations` when any rule is violated and `Code review passed` when the review completes with zero violations. Give the base, head, and merge-base SHAs when resolved, and state that the scope is committed changes only. For completed reviews, include the selected rules revision and separate **Convention violations** and **YAGNI recommendations** lists. Mark empty lists as `None`. If a finding belongs to both lists, report it once under conventions.
+
+Locate each finding at the pinned head, or at the merge base for removed content. Cite the exact path and line for source findings. For file-level findings such as misplaced binary assets, cite the path. Add an absolute Markdown file link when the local file matches that revision. Otherwise, use a commit permalink when available or cite `path:line @ SHA` or `path @ SHA` as applicable.
