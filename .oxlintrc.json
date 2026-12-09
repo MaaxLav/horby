@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": [
+    "./node_modules/oxlint-config-presets/next/core-web-vitals.json",
+    "./node_modules/oxlint-config-presets/@typescript-eslint/recommended.json"
+  ],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "nextjs", "jsx-a11y", "import"],
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "ignorePatterns": [
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    ".mockups/**",
+    ".horby-figma-import/**"
+  ],
+  "rules": {
+    "eslint/no-array-constructor": "off",
+    "eslint/no-unused-expressions": "warn",
+    "eslint/no-unused-vars": "warn",
+    "react/error-boundaries": "warn",
+    "react/globals": "warn",
+    "react/immutability": "warn",
+    "react/no-unsafe": "warn",
+    "react/preserve-manual-memoization": "warn",
+    "react/purity": "warn",
+    "react/refs": "warn",
+    "react/set-state-in-effect": "warn",
+    "react/set-state-in-render": "warn",
+    "react/static-components": "warn",
+    "react/unsupported-syntax": "off",
+    "react/use-memo": "warn",
+    "typescript/no-floating-promises": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.{ts,tsx,mts,cts}"],
+      "rules": {
+        "eslint/no-array-constructor": "error"
+      }
+    }
+  ]
+}

@@ -1,12 +1,13 @@
 # Horby Storefront Stack
 
-The following technologies are approved for Horby's customer-facing storefront. The status column reflects the current project setup. Package versions are tracked in [package.json](../package.json).
+The table lists Horby's approved storefront technologies and development tools. The status column reflects the current project setup. Package versions are tracked in [package.json](../package.json).
 
 | Technology | Project status | Purpose in Horby |
 | --- | --- | --- |
 | Next.js App Router | Declared in `package.json` | Defines storefront routes and layouts. Use server rendering for request-specific pages, static generation for stable pages, and incremental static regeneration for public pages that need periodic updates. |
 | React | Declared in `package.json` | Builds storefront components and manages local interaction state, such as an open product gallery or a selected product variant. |
 | TypeScript | Declared in `package.json` | Checks types for component props, product and variant data, filter values, and API contracts during development. |
+| Oxlint | Declared in `package.json` | Runs type-aware linting with `oxlint-tsgolint` via `npm run lint`. Horby replaced ESLint with Oxlint because the standard Next.js ESLint setup still needs the TypeScript 6 compiler API when the project uses TypeScript 7. [Oxlint configuration](../.oxlintrc.json) · [Next.js ESLint compatibility](https://nextjs.org/docs/app/api-reference/config/eslint#with-typescript-7) |
 | Tailwind CSS 4 | Declared in `package.json` | Builds responsive layouts and applies shared color, typography, and spacing tokens from `app/globals.css`. |
 | shadcn/ui | Setup pending | Provides component source for controls such as dialogs, menus, tabs, and form fields. Customize these components to match Horby's design system. |
 | `next-themes` | Setup pending | Applies the light, dark, or system theme and remembers the shopper's choice across visits. |

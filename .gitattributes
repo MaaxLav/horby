@@ -1,1 +1,11 @@
 /.husky/commit-msg text eol=lf
+
+# Keep Oxfmt's source and configuration files on LF across platforms.
+*.css text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+/.ox*rc.json text eol=lf
+/package.json text eol=lf
+/tsconfig.json text eol=lf

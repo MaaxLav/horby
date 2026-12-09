@@ -25,6 +25,9 @@ Run commands from the repository root.
 - `npm ci` installs dependencies from the lockfile.
 - `npm run dev` starts the development server at `http://localhost:3000`.
 - `npm start` serves the production build after `npm run build`.
+- `npm run lint` runs Oxlint with TypeScript 7 type-aware linting.
+- `npm run format` applies Oxfmt to the configured files.
+- `npm run format:check` checks formatting in read-only mode.
 
 ## Coding Conventions
 

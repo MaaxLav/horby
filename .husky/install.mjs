@@ -1,6 +1,11 @@
 import { existsSync } from "node:fs";
 
-if (process.env.NODE_ENV === "production" || process.env.CI === "true" || process.env.HUSKY === "0" || !existsSync(".git")) {
+if (
+  process.env.NODE_ENV === "production" ||
+  process.env.CI === "true" ||
+  process.env.HUSKY === "0" ||
+  !existsSync(".git")
+) {
   process.exit(0);
 }
 
